@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0a2463">
 <link rel="icon" href="data:,">
 <title>ARSIP SATSET — Arsip Satset Motion 02 #MemberArea</title>
 <meta name="description" content="Arsip baca-saja grup Satset Motion 02 #MemberArea: 11.620 pesan, 476 pengirim, 930 video member, 831 bisa diputar di halaman, 1.007 tautan terarsip, 19 Okt–22 Des 2026.">
@@ -531,6 +532,231 @@ a{color:var(--royal)}
   .link-card{padding:17px}
   .link-tile{width:46px;height:46px;flex-basis:46px;font-size:18px}
 }
+
+/* ===== Mode aplikasi HP (≤768px): bottom nav + sheet Lainnya ===== */
+.bottom-nav,.more-sheet{display:none}
+@media (max-width:768px){
+  html{-webkit-text-size-adjust:100%}
+  body{
+    overflow-x:clip;
+    -webkit-tap-highlight-color:transparent;
+    padding-bottom:0;
+  }
+  img,iframe,svg{max-width:100%}
+  .shell{flex-direction:column}
+
+  /* Header aplikasi ringkas, sticky */
+  .sidebar{
+    width:100%;flex:none;height:auto;position:sticky;top:0;z-index:40;
+    flex-direction:row;align-items:center;justify-content:space-between;gap:12px;
+    padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+    border-right:none;border-bottom:1px solid var(--line);
+    background:rgba(255,255,255,.94);
+    -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    box-shadow:0 6px 20px rgba(10,36,99,.07);
+  }
+  .brand{padding:0;min-width:0;gap:10px}
+  .brand-tile{width:42px;height:42px;flex-basis:42px;border-radius:12px}
+  .wordmark{font-size:17px}
+  .brand-sub{font-size:11px;line-height:1.3;margin-top:2px}
+  .nav{display:none}
+  .sidebar-foot{display:none}
+  .sidebar-join{
+    margin:0;flex:0 0 auto;min-height:44px;padding:10px 16px;
+    border-radius:999px;font-size:13.5px;white-space:nowrap;
+  }
+  .join-full{display:none}
+  .join-short{display:inline}
+
+  /* Konten: ruang bawah untuk bottom nav */
+  .main{
+    padding:0 16px calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-width:none;width:100%;
+  }
+  .topbar{
+    position:static;flex-wrap:wrap;gap:8px 12px;
+    padding:20px 2px 14px;background:none;
+  }
+  .topbar h2{font-size:25px}
+  .period-pill{font-size:12px;padding:7px 13px}
+  .section{margin-top:20px}
+  .tab-panel.active{animation:appIn .28s ease}
+  @keyframes appIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* Hero & kartu ringkasan */
+  .hero{padding:26px 20px 22px;border-radius:26px}
+  .hero h1{font-size:29px}
+  .hero .sub{font-size:15px}
+  .hero-join{flex-direction:column;align-items:stretch;gap:9px}
+  .hero-join .join-cta{width:100%;min-height:52px;font-size:15px}
+  .hero-join .join-url{text-align:center}
+  .phase-panel{margin-top:20px;padding:18px 16px;border-radius:20px}
+  .phase-grid{grid-template-columns:1fr;gap:10px}
+  .phase-card{padding:14px 16px}
+  .dark-card{padding:24px 20px;border-radius:24px}
+  .dark-card li{font-size:14.5px;overflow-wrap:break-word}
+  .tag-claim{white-space:normal}
+  .cta-row{flex-direction:column;align-items:stretch}
+  .cta-btn{min-height:52px;justify-content:center;text-align:center}
+  .cta-note{max-width:none;text-align:center}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .stat-card{padding:20px 10px 16px;border-radius:20px}
+  .stat-card .num{font-size:30px}
+  .stat-card .lbl{font-size:13px}
+  .note{overflow-wrap:break-word}
+  .quick-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .quick-card{min-height:118px;padding:16px 14px;border-radius:20px}
+  .quick-card:active,.link-card:active{transform:scale(.985)}
+  .disclosure{border-radius:20px}
+  .disclosure summary{padding:16px 18px;font-size:15.5px;min-height:58px;gap:10px}
+  .disclosure .body{padding:2px 18px 20px}
+  .disclosure .body li{overflow-wrap:break-word}
+
+  /* Pencarian, filter, sortir: target sentuh ≥44px, semua wrap */
+  .hero-tools{gap:12px}
+  .search-wrap{max-width:none}
+  .search-input{font-size:16px;min-height:54px;padding:15px 20px 15px 48px}
+  .search-input::placeholder{font-size:13.5px}
+  .filter-row{gap:8px}
+  .filter-pill{min-height:44px;padding:10px 15px;font-size:13.5px}
+  .sort-wrap{width:100%;flex-wrap:wrap;gap:8px}
+  .sort-select{font-size:16px;min-height:48px;padding:11px 16px;flex:1;min-width:0}
+  .pattern-pill{min-height:44px;padding:10px 15px}
+  .result-meta{margin:20px 2px 12px}
+  .load-more{width:100%;min-height:54px}
+
+  /* Video: grid 2 kolom, grafik tetap terbaca */
+  .video-grid{grid-template-columns:repeat(2,1fr);gap:12px;scroll-margin-top:90px}
+  .video-card{border-radius:20px}
+  .video-body{padding:12px 11px 13px;gap:9px}
+  .video-title{font-size:13.5px;overflow-wrap:break-word}
+  .video-plat{top:9px;left:9px;font-size:11px;padding:4px 9px}
+  .video-open-mini{top:6px;right:6px;font-size:11px;padding:7px 12px;min-height:44px;display:inline-flex;align-items:center}
+  .video-status,.video-ext{font-size:11.5px;padding:7px 12px;max-width:calc(100% - 16px);white-space:normal;text-align:center;line-height:1.3}
+  .video-ph{padding:46px 12px 104px}
+  .video-ph .mark{font-size:38px}
+  .video-actions{flex-direction:column;gap:8px}
+  .video-play-btn,.video-open{width:100%;min-height:46px;font-size:13.5px}
+  .metric-box{padding:10px 10px 9px}
+  .metric-row{grid-template-columns:38px 1fr 42px;gap:5px}
+  .metric-row .mr-label{font-size:10.5px}
+  .metric-row .mr-val{font-size:11px}
+  .metric-head .mh-label{white-space:normal}
+  .metric-src{overflow-wrap:break-word}
+  .video-insight{padding:10px 11px}
+  .insight-panel{padding:22px 16px;border-radius:24px}
+  .insight-cols{grid-template-columns:1fr;gap:12px}
+  .insight-col{padding:16px}
+  .insight-join{width:100%;min-height:52px}
+  .top-cols{grid-template-columns:1fr;gap:12px}
+  .top-col{padding:16px}
+  .top-nums{gap:4px 10px}
+
+  /* Tautan, linimasa, topik, data, kontributor */
+  .link-grid,.topic-grid,.data-grid,.contrib-grid{grid-template-columns:1fr;gap:12px}
+  .link-card{padding:16px;border-radius:20px;gap:13px}
+  .link-tile{width:46px;height:46px;flex-basis:46px;border-radius:13px;font-size:17px}
+  .link-title{font-size:15px;overflow-wrap:break-word}
+  .link-desc{overflow-wrap:break-word}
+  .pill.domain{overflow-wrap:anywhere}
+  .tl-filters{gap:8px;margin-top:20px}
+  .timeline{padding-left:30px}
+  .tl-item::before{left:-30px}
+  .tl-card{padding:18px;border-radius:20px}
+  .tl-card p{overflow-wrap:break-word}
+  .topic-card,.data-card{padding:20px 18px;border-radius:20px}
+  .topic-num{font-size:26px}
+  .chart-card{padding:22px 16px;border-radius:20px}
+  .bars{gap:10px}
+  .bar-val{font-size:16px}
+  .bar-lbl{font-size:12.5px;overflow-wrap:break-word}
+  .contrib-card{padding:18px;gap:13px;border-radius:20px}
+  .avatar{width:50px;height:50px;flex-basis:50px;font-size:16px}
+  .contrib-name{overflow-wrap:break-word}
+  .footer{margin-top:34px}
+
+  /* Modal pemutar: sheet layar penuh */
+  .player-overlay{padding:0;align-items:stretch;justify-content:stretch}
+  .player-dialog{
+    width:100%;max-height:none;height:100dvh;border-radius:0;
+    padding:calc(14px + env(safe-area-inset-top,0px)) 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  .player-close{flex-basis:48px;width:48px;height:48px}
+  .player-head .pt{font-size:16.5px;-webkit-line-clamp:3}
+  .player-frame{width:min(100%,calc((100dvh - 330px)*0.5625));min-width:min(100%,220px)}
+  .player-foot .video-open{flex:1 1 100%;min-height:50px}
+  .player-foot .hint{min-width:0}
+
+  /* Bottom navigation seperti aplikasi */
+  .bottom-nav{
+    display:flex;position:fixed;z-index:60;
+    left:12px;right:12px;
+    bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    padding:7px 6px;border-radius:24px;
+    background:rgba(255,255,255,.95);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border:1px solid var(--line);
+    box-shadow:0 14px 38px rgba(10,36,99,.22);
+  }
+  .bnav-btn{
+    flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:54px;padding:7px 2px;border-radius:17px;color:var(--slate);
+    font-size:11px;font-weight:700;line-height:1.15;transition:background .15s,color .15s;
+  }
+  .bnav-btn svg{width:23px;height:23px;stroke:var(--navy-2);flex:0 0 auto}
+  .bnav-btn:active{transform:scale(.96)}
+  .bnav-btn.active{
+    background:linear-gradient(135deg,#ff8a1e,var(--orange));color:#fff;
+    box-shadow:var(--shadow-orange);
+  }
+  .bnav-btn.active svg{stroke:#fff}
+
+  /* Sheet menu Lainnya */
+  .more-sheet{position:fixed;inset:0;z-index:90;display:block}
+  .more-sheet[hidden]{display:none}
+  .sheet-backdrop{position:absolute;inset:0;background:rgba(4,16,40,.55)}
+  .sheet-panel{
+    position:absolute;left:0;right:0;bottom:0;
+    background:#fff;border-radius:26px 26px 0 0;
+    padding:10px 18px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    box-shadow:0 -18px 50px rgba(4,16,40,.35);
+    animation:sheetUp .26s ease;max-height:88dvh;overflow-y:auto;
+  }
+  @keyframes sheetUp{from{transform:translateY(36px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet-grab{width:44px;height:5px;border-radius:99px;background:var(--line);margin:2px auto 14px}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .sheet-head h3{font-size:19px;font-weight:800;color:var(--navy)}
+  .sheet-close{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--chip);display:grid;place-items:center}
+  .sheet-close svg{width:19px;height:19px;stroke:var(--navy)}
+  .sheet-item{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    min-height:64px;padding:11px 12px;border-radius:18px;transition:background .15s;
+  }
+  .sheet-item:active{background:var(--chip)}
+  .sheet-item.active{background:var(--orange-soft)}
+  .sheet-ico{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#0038c8,var(--royal-2))}
+  .sheet-item.active .sheet-ico{background:linear-gradient(135deg,#ff8a1e,var(--orange))}
+  .sheet-ico svg{width:23px;height:23px;stroke:#fff}
+  .sheet-item .st{font-weight:800;font-size:15.5px;color:var(--navy);display:block;line-height:1.25}
+  .sheet-item .ss{font-size:12.5px;color:var(--slate);display:block;margin-top:1px;line-height:1.35}
+  .sheet-item .chev{margin-left:auto;flex:0 0 auto;width:19px;height:19px;stroke:var(--slate-2)}
+  .sheet-archive{
+    margin-top:14px;border-radius:18px;padding:16px 18px;color:#fff;
+    background:linear-gradient(135deg,#0033b8,var(--royal) 60%,var(--royal-2));
+  }
+  .sheet-archive .k{font-size:11px;font-weight:800;letter-spacing:.14em;color:#ffb26b;text-transform:uppercase}
+  .sheet-archive .v{font-size:16.5px;font-weight:800;margin-top:4px;line-height:1.3}
+  .sheet-archive .d{font-size:12.5px;color:rgba(255,255,255,.88);margin-top:2px}
+  .sheet-join{
+    margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;
+    background:linear-gradient(135deg,#ff8a1e,var(--orange));color:#fff;font-weight:800;font-size:15px;
+    padding:14px 18px;border-radius:999px;min-height:52px;text-decoration:none;box-shadow:var(--shadow-orange);
+  }
+}
+@media (max-width:768px) and (prefers-reduced-motion:reduce){
+  .tab-panel.active,.sheet-panel{animation:none}
+  .bnav-btn:active,.quick-card:active,.link-card:active{transform:none}
+}
 </style>
 </head>
 <body>
@@ -744,7 +970,7 @@ a{color:var(--royal)}
           <div class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <label class="sr-only" for="videoSearch">Cari video member</label>
-            <input class="search-input" id="videoSearch" type="search" placeholder="Cari judul, konteks, atau platform…" autocomplete="off">
+            <input class="search-input" id="videoSearch" type="search" placeholder="Cari judul atau platform…" autocomplete="off">
           </div>
           <div class="filter-row" role="group" aria-label="Filter platform video" id="videoFilters">
             <button class="filter-pill active" data-plat="Semua">Semua<span class="n">930</span></button>
@@ -932,7 +1158,7 @@ a{color:var(--royal)}
           <div class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <label class="sr-only" for="linkSearch">Cari tautan</label>
-            <input class="search-input" id="linkSearch" type="search" placeholder="Cari karya, tools, atau konteks…" autocomplete="off">
+            <input class="search-input" id="linkSearch" type="search" placeholder="Cari karya atau tools…" autocomplete="off">
           </div>
           <div class="filter-row" role="group" aria-label="Filter kategori tautan" id="linkFilters">
             <button class="filter-pill active" data-cat="Semua">Semua<span class="n">1.007</span></button>
@@ -1079,7 +1305,7 @@ a{color:var(--royal)}
           <div class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <label class="sr-only" for="topicSearch">Cari topik</label>
-            <input class="search-input" id="topicSearch" type="search" placeholder="Cari topik, mis. limit, subtitle, monetisasi…" autocomplete="off">
+            <input class="search-input" id="topicSearch" type="search" placeholder="Cari topik, mis. limit…" autocomplete="off">
           </div>
           <div class="filter-row" role="group" aria-label="Filter kelompok topik" id="topicFilters">
             <button class="filter-pill active" data-group="semua">Semua topik<span class="n">8</span></button>
@@ -1258,7 +1484,7 @@ a{color:var(--royal)}
           <div class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             <label class="sr-only" for="contribSearch">Cari kontributor</label>
-            <input class="search-input" id="contribSearch" type="search" placeholder="Cari nomor tersamar atau peran, mis. 8953, admin…" autocomplete="off">
+            <input class="search-input" id="contribSearch" type="search" placeholder="Cari nomor atau peran…" autocomplete="off">
           </div>
         </div>
       </div>
@@ -1287,6 +1513,66 @@ a{color:var(--royal)}
       <p class="fine">Arsip baca-saja dari ekspor chat Satset Motion 02 #MemberArea (19 Okt–22 Des 2026). Bukan situs resmi Satset Motion dan bukan pengganti pengumuman admin. Klaim member belum terverifikasi arsip.</p>
     </footer>
   </main>
+</div>
+
+<nav class="bottom-nav" aria-label="Menu utama">
+  <button class="bnav-btn active" data-tab="ringkasan" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+    <span>Ringkasan</span>
+  </button>
+  <button class="bnav-btn" data-tab="video">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
+    <span>Video</span>
+  </button>
+  <button class="bnav-btn" data-tab="tautan">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    <span>Tautan</span>
+  </button>
+  <button class="bnav-btn" data-tab="linimasa">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+    <span>Linimasa</span>
+  </button>
+  <button class="bnav-btn" id="moreBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="moreSheet">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>
+    <span>Lainnya</span>
+  </button>
+</nav>
+
+<div class="more-sheet" id="moreSheet" hidden>
+  <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-label="Menu lainnya">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3>Menu lainnya</h3>
+      <button class="sheet-close" id="sheetClose" aria-label="Tutup menu lainnya">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <button class="sheet-item" data-tab="topik">
+      <span class="sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+      <span><span class="st">Peta Topik</span><span class="ss">Yang paling sering dibahas</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <button class="sheet-item" data-tab="data">
+      <span class="sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+      <span><span class="st">Data Penting</span><span class="ss">Aturan, risiko &amp; prinsip</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <button class="sheet-item" data-tab="kontributor">
+      <span class="sheet-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M17.5 15.2c2 .6 3.5 2.2 4 4.8"/></svg></span>
+      <span><span class="st">Kontributor</span><span class="ss">Yang paling sering kelihatan</span></span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+    </button>
+    <div class="sheet-archive">
+      <p class="k">Arsip terakhir</p>
+      <p class="v">22 Des 2026 · 14.13 WIB</p>
+      <p class="d">Pesan terakhir dari ekspor chat grup.</p>
+    </div>
+    <a class="sheet-join" href="https://s.id/SATSETMOTION" target="_blank" rel="noopener noreferrer" aria-label="Mau bikin juga? Mulai di Satset Motion (membuka tab baru)">
+      Mau bikin juga? Mulai di Satset Motion
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+  </div>
 </div>
 
 <div class="player-overlay" id="playerOverlay" hidden>
@@ -1318,6 +1604,11 @@ a{color:var(--royal)}
   var panels = {};
   Object.keys(TITLES).forEach(function(k){ panels[k] = document.getElementById("panel-"+k); });
   var tabTitle = document.getElementById("tabTitle");
+  var bnavBtns = Array.prototype.slice.call(document.querySelectorAll(".bnav-btn[data-tab]"));
+  var sheetItems = Array.prototype.slice.call(document.querySelectorAll(".sheet-item[data-tab]"));
+  var moreBtn = document.getElementById("moreBtn");
+  var moreSheet = document.getElementById("moreSheet");
+  var MORE_TABS = {topik:1, data:1, kontributor:1};
 
   function showTab(name, push){
     if(!panels[name]) name = "ringkasan";
@@ -1327,6 +1618,15 @@ a{color:var(--royal)}
       b.classList.toggle("active", on);
       if(on){ b.setAttribute("aria-current","page"); } else { b.removeAttribute("aria-current"); }
     });
+    bnavBtns.forEach(function(b){
+      var on = b.getAttribute("data-tab")===name;
+      b.classList.toggle("active", on);
+      if(on){ b.setAttribute("aria-current","page"); } else { b.removeAttribute("aria-current"); }
+    });
+    sheetItems.forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-tab")===name);
+    });
+    if(moreBtn) moreBtn.classList.toggle("active", !!MORE_TABS[name]);
     tabTitle.textContent = TITLES[name];
     if(push){
       try{ history.pushState(null,"","#"+name); }catch(e){ location.hash = name; }
@@ -1335,6 +1635,33 @@ a{color:var(--royal)}
   }
   navBtns.forEach(function(b){
     b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab"), true); });
+  });
+  bnavBtns.forEach(function(b){
+    b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab"), true); });
+  });
+  function setSheet(open){
+    if(!moreSheet) return;
+    moreSheet.hidden = !open;
+    if(moreBtn) moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    document.body.style.overflow = open ? "hidden" : "";
+    if(open){
+      var closeBtn = document.getElementById("sheetClose");
+      if(closeBtn) closeBtn.focus();
+    }
+  }
+  if(moreBtn) moreBtn.addEventListener("click", function(){ setSheet(moreSheet.hidden); });
+  var sheetClose = document.getElementById("sheetClose");
+  if(sheetClose) sheetClose.addEventListener("click", function(){ setSheet(false); });
+  var sheetBackdrop = document.getElementById("sheetBackdrop");
+  if(sheetBackdrop) sheetBackdrop.addEventListener("click", function(){ setSheet(false); });
+  sheetItems.forEach(function(b){
+    b.addEventListener("click", function(){
+      setSheet(false);
+      showTab(b.getAttribute("data-tab"), true);
+    });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && moreSheet && !moreSheet.hidden) setSheet(false);
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function(el){
     el.addEventListener("click", function(){ showTab(el.getAttribute("data-goto"), true); });

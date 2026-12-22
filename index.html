@@ -439,19 +439,58 @@ a{color:var(--royal)}
 .bar-lbl{margin-top:10px;font-weight:700;color:var(--slate);font-size:13.5px;line-height:1.4}
 .bar-lbl small{display:block;font-weight:600;color:var(--slate-2);font-size:12px}
 
-/* Data penting */
-.data-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:6px}
-.data-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px}
-.data-card.wide{grid-column:1/-1}
-.data-ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;margin-bottom:15px;background:linear-gradient(135deg,#0038c8,var(--royal-2))}
+/* Catatan beda Video Member vs Tautan (di hero kedua tab) */
+.diff-note{
+  margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);
+  border-radius:16px;padding:12px 16px;font-size:13.5px;line-height:1.55;
+  color:rgba(255,255,255,.94);max-width:72ch;
+}
+.diff-note b{color:#fff}
+.diff-link{
+  display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 16px;
+  border-radius:999px;background:#fff;color:var(--navy);font-weight:800;font-size:13px;
+  box-shadow:0 6px 16px rgba(0,25,90,.25);transition:background .15s;white-space:nowrap;
+}
+.diff-link:hover{background:var(--orange-soft)}
+.diff-link svg{width:15px;height:15px;stroke:var(--orange-dark);flex:0 0 auto}
+
+/* Data penting: menu dropdown accordion, satu terbuka dalam satu waktu */
+.data-menu{display:flex;flex-direction:column;gap:12px;margin-top:18px;max-width:880px}
+.data-item{
+  background:var(--card);border-radius:20px;box-shadow:var(--shadow);
+  border:1.5px solid transparent;overflow:hidden;transition:border-color .2s;
+}
+.data-item.open{border-color:#c3d4f2}
+.data-head{
+  display:flex;align-items:center;gap:15px;width:100%;text-align:left;
+  padding:15px 20px;min-height:74px;transition:background .15s;
+}
+.data-head:hover{background:var(--chip)}
+.data-item.open .data-head{background:var(--chip)}
+.data-ico{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#0038c8,var(--royal-2))}
 .data-ico.orange{background:linear-gradient(135deg,#ff8a1e,var(--orange))}
-.data-ico svg{width:25px;height:25px;stroke:#fff}
-.data-card h3{font-size:18.5px;font-weight:800;color:var(--navy);margin-bottom:12px}
-.data-card ul{list-style:none;display:flex;flex-direction:column;gap:10px}
-.data-card li{padding-left:22px;position:relative;font-size:14.5px;color:#2c3a57}
-.data-card li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--royal)}
-.data-card.warn li::before{background:var(--orange)}
-.data-card li b{color:var(--navy)}
+.data-ico svg{width:24px;height:24px;stroke:#fff}
+.data-head-txt{flex:1;min-width:0}
+.data-head-txt .dt{display:block;font-size:16.5px;font-weight:800;color:var(--navy);line-height:1.25}
+.data-head-txt .dd{display:block;font-size:13px;color:var(--slate);margin-top:2px;line-height:1.4}
+.data-chev{
+  flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--chip);
+  display:grid;place-items:center;transition:transform .3s ease,background .2s;
+}
+.data-chev svg{width:18px;height:18px;stroke:var(--royal)}
+.data-item.open .data-chev{transform:rotate(180deg);background:var(--orange-soft)}
+.data-item.open .data-chev svg{stroke:var(--orange-dark)}
+.data-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.data-item.open .data-body{grid-template-rows:1fr}
+.data-body-in{overflow:hidden;min-height:0}
+.data-body-pad{padding:16px 20px 20px 81px;border-top:1px solid var(--line)}
+.data-body-pad ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.data-body-pad li{padding-left:22px;position:relative;font-size:14.5px;color:#2c3a57}
+.data-body-pad li::before{content:"";position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--royal)}
+.data-item.warn .data-body-pad li::before{background:var(--orange)}
+.data-body-pad li b{color:var(--navy)}
+@media (prefers-reduced-motion:reduce){.data-body,.data-chev{transition:none}}
 .legend{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
 .legend .pill{font-size:12.5px;padding:6px 14px}
 .pill.fact{background:#e6f4ea;color:#137333;border:1.5px solid #a8dab5}
@@ -511,7 +550,7 @@ a{color:var(--royal)}
   .hero{padding:28px 22px 26px;border-radius:24px}
   .phase-grid{grid-template-columns:1fr}
   .dark-card{padding:26px 22px}
-  .link-grid,.topic-grid,.data-grid,.contrib-grid{grid-template-columns:1fr}
+  .link-grid,.topic-grid,.contrib-grid{grid-template-columns:1fr}
   .video-grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .video-body{padding:12px 12px 13px}
   .video-title{font-size:13.5px}
@@ -653,7 +692,7 @@ a{color:var(--royal)}
   .top-nums{gap:4px 10px}
 
   /* Tautan, linimasa, topik, data, kontributor */
-  .link-grid,.topic-grid,.data-grid,.contrib-grid{grid-template-columns:1fr;gap:12px}
+  .link-grid,.topic-grid,.contrib-grid{grid-template-columns:1fr;gap:12px}
   .link-card{padding:16px;border-radius:20px;gap:13px}
   .link-tile{width:46px;height:46px;flex-basis:46px;border-radius:13px;font-size:17px}
   .link-title{font-size:15px;overflow-wrap:break-word}
@@ -664,7 +703,17 @@ a{color:var(--royal)}
   .tl-item::before{left:-30px}
   .tl-card{padding:18px;border-radius:20px}
   .tl-card p{overflow-wrap:break-word}
-  .topic-card,.data-card{padding:20px 18px;border-radius:20px}
+  .topic-card{padding:20px 18px;border-radius:20px}
+  .diff-note{font-size:13px;padding:12px 14px;border-radius:14px}
+  .data-menu{gap:10px;margin-top:14px}
+  .data-item{border-radius:18px}
+  .data-head{padding:13px 15px;min-height:68px;gap:12px}
+  .data-ico{width:42px;height:42px;flex-basis:42px;border-radius:12px}
+  .data-ico svg{width:22px;height:22px}
+  .data-head-txt .dt{font-size:15.5px}
+  .data-head-txt .dd{font-size:12.5px}
+  .data-body-pad{padding:14px 16px 18px}
+  .data-body-pad li{overflow-wrap:break-word}
   .topic-num{font-size:26px}
   .chart-card{padding:22px 16px;border-radius:20px}
   .bars{gap:10px}
@@ -786,11 +835,11 @@ a{color:var(--royal)}
       </button>
       <button class="nav-btn" data-tab="video">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>
-        <span><span class="t">Video Member</span><span class="s">930 karya + insight belajar</span></span>
+        <span><span class="t">Video Member</span><span class="s">930 video · putar + grafik insight</span></span>
       </button>
       <button class="nav-btn" data-tab="tautan">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
-        <span><span class="t">Tautan</span><span class="s">Direktori link dari chat</span></span>
+        <span><span class="t">Tautan</span><span class="s">Semua 1.007 link dari chat</span></span>
       </button>
       <button class="nav-btn" data-tab="linimasa">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
@@ -891,11 +940,11 @@ a{color:var(--royal)}
       <div class="section quick-grid" aria-label="Menu cepat">
         <button class="quick-card" data-goto="video">
           <span class="quick-ico orange"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5z" fill="#fff" stroke="none"/></svg></span>
-          <span class="qt">Video Member</span><span class="qd">930 karya, pratinjau di kartu + insight naik vs stuck</span>
+          <span class="qt">Video Member</span><span class="qd">930 video bisa diputar + grafik views/like/komen</span>
         </button>
         <button class="quick-card" data-goto="tautan">
           <span class="quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 10a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span>
-          <span class="qt">Tautan</span><span class="qd">1.007 link tersimpan</span>
+          <span class="qt">Tautan</span><span class="qd">Semua 1.007 link: karya, tools &amp; referensi</span>
         </button>
         <button class="quick-card" data-goto="linimasa">
           <span class="quick-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
@@ -965,7 +1014,8 @@ a{color:var(--royal)}
       <div class="hero">
         <p class="kicker">Karya member dari grup</p>
         <h1>930 video member, tinggal putar.</h1>
-        <p class="sub">Video dan karya sosial yang dibagikan member di grup. <b>Pratinjau 831 video tampil langsung di kartunya</b>, lengkap dengan <b>grafik views, like, dan komen</b> untuk video yang datanya terambil pada <b>22 Des 2026</b>. <b>99 tautan pendek TikTok</b> dibuka ke TikTok karena tidak bisa diputar embed.</p>
+        <p class="sub">Di sini khusus <b>930 karya video member</b> yang bisa <b>diputar langsung</b> — 831 tampil di kartunya, 99 tautan pendek TikTok dibuka ke TikTok. Tiap kartu dilengkapi <b>grafik views, like, dan komen</b> (snapshot 22 Des 2026) buat belajar pola yang naik.</p>
+        <div class="diff-note"><span><b>Bedanya dengan Tautan?</b> Video Member hanya berisi video yang bisa diputar + grafiknya. Semua link dari chat — termasuk video ini plus tools &amp; referensi — terkumpul di direktori Tautan.</span><button class="diff-link" data-goto="tautan">Lihat Tautan <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <div class="hero-tools">
           <div class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1153,7 +1203,8 @@ a{color:var(--royal)}
       <div class="hero">
         <p class="kicker">Direktori link dari chat</p>
         <h1>1.007 tautan, tinggal cari.</h1>
-        <p class="sub">Karya member dan tools yang pernah dibagikan di grup. <b>14 tautan referral/invite/proxy/berisiko sengaja tidak diarsipkan</b> mengikuti aturan grup 8 Des.</p>
+        <p class="sub">Direktori <b>semua 1.007 link</b> yang pernah dibagikan di chat: karya member (termasuk video yang sama dengan tab Video Member) plus <b>tools &amp; referensi</b>, untuk dicari lalu dibuka ke platform aslinya. <b>14 tautan referral/invite/proxy/berisiko sengaja tidak diarsipkan</b> mengikuti aturan grup 8 Des.</p>
+        <div class="diff-note"><span><b>Bedanya dengan Video Member?</b> Di sini semua link terkumpul untuk dicari dan dibuka. Kalau mau menonton langsung sambil melihat grafik views/like/komen, buka Video Member.</span><button class="diff-link" data-goto="video">Lihat Video Member <svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
         <div class="hero-tools">
           <div class="search-wrap">
             <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -1404,23 +1455,32 @@ a{color:var(--royal)}
       <div class="hero">
         <p class="kicker">Aturan, risiko &amp; prinsip</p>
         <h1>Yang wajib tahu sebelum ikut nimbrung.</h1>
-        <p class="sub">Rangkuman aturan grup, jebakan yang pernah diperingatkan, dan solusi yang pernah dibagikan member — <b>klaim selalu diberi label</b>.</p>
+        <p class="sub">Rangkuman aturan grup, jebakan yang pernah diperingatkan, dan solusi yang pernah dibagikan member — <b>klaim selalu diberi label</b>. Ketuk salah satu menu di bawah untuk membuka isinya.</p>
       </div>
 
-      <div class="section data-grid">
-        <article class="data-card">
-          <span class="data-ico orange"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <h3>Aturan grup</h3>
+      <div class="section data-menu">
+        <div class="data-item open">
+          <button class="data-head" aria-expanded="true" aria-controls="data-body-aturan">
+            <span class="data-ico orange"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span>
+            <span class="data-head-txt"><span class="dt">Aturan grup</span><span class="dd">3 aturan dasar biar grup tetap aman</span></span>
+            <span class="data-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="data-body" id="data-body-aturan"><div class="data-body-in"><div class="data-body-pad">
           <ul>
             <li>Sharing tips dan karya seputar Satset Motion dipersilakan.</li>
             <li><b>Referral, affiliate, dan promosi pribadi</b> jangan dibahas di grup — lanjut lewat personal chat (ditegaskan 8 Des).</li>
             <li>Jangan jual beli akun/jasa instan di grup; pernah ada member yang dirugikan.</li>
           </ul>
-        </article>
+          </div></div></div>
+        </div>
 
-        <article class="data-card warn">
-          <span class="data-ico orange"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="#fff"/></svg></span>
-          <h3>Risiko &amp; jebakan</h3>
+        <div class="data-item warn">
+          <button class="data-head" aria-expanded="false" aria-controls="data-body-risiko">
+            <span class="data-ico orange"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".6" fill="#fff"/></svg></span>
+            <span class="data-head-txt"><span class="dt">Risiko &amp; jebakan</span><span class="dd">5 peringatan: akun murah, Muse Multi, klaim penghasilan…</span></span>
+            <span class="data-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="data-body" id="data-body-risiko"><div class="data-body-in"><div class="data-body-pad">
           <ul>
             <li><b>Akun/token murah:</b> output bisa dibatasi sehingga animasi tidak bagus (peringatan 18 Nov).</li>
             <li><b>Muse Multi / auto-approve:</b> bukan aplikasi resmi Muse menurut peringatan member 15 Des; berisiko kredensial dan pemblokiran akun.</li>
@@ -1428,11 +1488,16 @@ a{color:var(--royal)}
             <li><b>Klaim penghasilan/views</b> adalah klaim member, belum terverifikasi, bukan jaminan monetisasi.</li>
             <li><b>Gaya dari referensi</b> tidak bisa 100% sama persis — memang hanya referensi.</li>
           </ul>
-        </article>
+          </div></div></div>
+        </div>
 
-        <article class="data-card wide">
-          <span class="data-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1.1 2.1h-4.8c-.1-.9-.4-1.6-1.1-2.1A6 6 0 0 1 12 3z"/></svg></span>
-          <h3>Solusi yang pernah dibagikan</h3>
+        <div class="data-item">
+          <button class="data-head" aria-expanded="false" aria-controls="data-body-solusi">
+            <span class="data-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1.1 2.1h-4.8c-.1-.9-.4-1.6-1.1-2.1A6 6 0 0 1 12 3z"/></svg></span>
+            <span class="data-head-txt"><span class="dt">Solusi yang pernah dibagikan</span><span class="dd">7 solusi kendala dari member: limit API, shaking, subtitle…</span></span>
+            <span class="data-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="data-body" id="data-body-solusi"><div class="data-body-in"><div class="data-body-pad">
           <ul>
             <li><b>Limit API:</b> pakai API Gemini sendiri agar kuota tidak dipakai bersama.</li>
             <li><b>Hasil Claude terpotong:</b> tunggu ±3 detik setelah copy sebelum paste, atau unduh file prompt bila perintah terpotong.</li>
@@ -1442,11 +1507,16 @@ a{color:var(--royal)}
             <li><b>Gaya sendiri:</b> lewat deskripsi teks, foto/screenshot, atau video referensi; hasil referensi bukan salinan persis.</li>
             <li><b>Token AI</b> opsional untuk generate otomatis di server; bukan kredit ekspor dan tidak wajib.</li>
           </ul>
-        </article>
+          </div></div></div>
+        </div>
 
-        <article class="data-card">
-          <span class="data-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span>
-          <h3>Prinsip kurasi arsip</h3>
+        <div class="data-item">
+          <button class="data-head" aria-expanded="false" aria-controls="data-body-kurasi">
+            <span class="data-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></span>
+            <span class="data-head-txt"><span class="dt">Prinsip kurasi arsip</span><span class="dd">Cara arsip ini disusun dan label yang dipakai</span></span>
+            <span class="data-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="data-body" id="data-body-kurasi"><div class="data-body-in"><div class="data-body-pad">
           <ul>
             <li>Nomor telepon selalu disamarkan.</li>
             <li>Tautan referral/invite/proxy/berisiko disisihkan (14 tautan).</li>
@@ -1459,18 +1529,24 @@ a{color:var(--royal)}
             <span class="pill claim">Klaim member</span>
             <span class="pill plan">Rencana / request</span>
           </div>
-        </article>
+          </div></div></div>
+        </div>
 
-        <article class="data-card">
-          <span class="data-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
-          <h3>Sumber &amp; batasan</h3>
+        <div class="data-item">
+          <button class="data-head" aria-expanded="false" aria-controls="data-body-sumber">
+            <span class="data-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span>
+            <span class="data-head-txt"><span class="dt">Sumber &amp; batasan</span><span class="dd">Dari mana datanya dan apa yang tidak bisa dibaca</span></span>
+            <span class="data-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+          </button>
+          <div class="data-body" id="data-body-sumber"><div class="data-body-in"><div class="data-body-pad">
           <ul>
             <li>Sumber: ekspor WhatsApp grup <b>19 Okt–22 Des 2026</b>, pesan terakhir 22 Des 2026 pukul 14.13 WIB.</li>
             <li>Media tidak ikut ekspor; angka 165 gambar + 224 video hanya dari placeholder yang terbaca.</li>
             <li>Pesan terhapus/“waiting” tidak bisa dibaca dari ekspor.</li>
             <li>Angka anggota aktif persis tidak diklaim: 607 masuk via invite link + 98 ditambahkan adalah peristiwa tercatat, bukan anggota aktif.</li>
           </ul>
-        </article>
+          </div></div></div>
+        </div>
       </div>
     </section>
 
@@ -1665,6 +1741,23 @@ a{color:var(--royal)}
   });
   Array.prototype.forEach.call(document.querySelectorAll("[data-goto]"), function(el){
     el.addEventListener("click", function(){ showTab(el.getAttribute("data-goto"), true); });
+  });
+
+  /* ---------- Data Penting: dropdown accordion, satu terbuka ---------- */
+  var dataHeads = Array.prototype.slice.call(document.querySelectorAll(".data-head"));
+  dataHeads.forEach(function(head){
+    head.addEventListener("click", function(){
+      var item = head.parentNode;
+      var wasOpen = item.classList.contains("open");
+      dataHeads.forEach(function(h){
+        h.parentNode.classList.remove("open");
+        h.setAttribute("aria-expanded", "false");
+      });
+      if(!wasOpen){
+        item.classList.add("open");
+        head.setAttribute("aria-expanded", "true");
+      }
+    });
   });
   window.addEventListener("hashchange", function(){
     showTab((location.hash||"").replace("#",""), false);
